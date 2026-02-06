@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% comment "" %}
+
+{% endcomment %}
+<h1>Current user: {{ user }} | Authenticated: {{ user.is_authenticated }}</h1>
+ {% for post in posts %}
+        <article class="media content-section">
+            <img src="{{ post.author.profile.image.url }}" class = "rounded-circle article-img">
+          <div class="media-body">
+            <div class="article-metadata">
+              <a class="mr-2" href="{% url "blog:user_posts" post.author.username %}">{{ post.author }}</a>
+              <small class="text-muted">{{ post.date|date:"F d, Y" }}</small>
+            </div>
+            <h2><a class="article-title" href={% url "blog:post_detail" pk=post.pk %}>{{ post.title }}</a></h2>
+            <p class="article-content">{{ post.content }}</p>
+          </div>
+        </article>
+    {% endfor %}
+
+  {% if is_paginated %}
+  {% comment "" %} 
+  no previous pages: next link, last link, 2 pages button link, current_page
+  has previous and next: first link, link, 2 pages before and 2 after link, current page
+  has no next: first, past 2 pages, current page   
+  {% endcomment %}
+  {% if page_obj.number != 1  %}
+  <a href="?page=1">First</a>
+  <a href="?page={{page_obj.number|add:'-1'}}">Previous</a>
+  {% endif %}
+
+   {% if page_obj.number > 2 %}
+  <a href="?page={{page_obj.number|add:'-2'}}">{{page_obj.number|add:'-2'}}</a>
+  <a href="?page={{page_obj.number|add:'-1'}}">{{page_obj.number|add:'-1'}}</a>
+  {% elif page_obj.number == 2 %}
+  <a href="?page={{page_obj.number|add:'-1'}}">{{page_obj.number|add:'-1'}}</a>
+  {% endif %}
+
+  <a>{{page_obj.number}}</a>
+  
+  {% if page_obj.number <= page_obj.paginator.num_pages|add:'-2' %}
+  <a href="?page={{page_obj.number|add:'1'}}">{{page_obj.number|add:'1'}}</a>
+  <a href="?page={{page_obj.number|add:'2'}}">{{page_obj.number|add:'2'}}</a>
+  {% elif page_obj.number <= page_obj.paginator.num_pages|add:'-1' %}
+  <a href="?page={{page_obj.number|add:'1'}}">{{page_obj.number|add:'1'}}</a>
+  {% endif %}
+  {% comment "" %}lw l sf7a l 7alya msh a5er sf7a{% endcomment %}
+
+  {% if page_obj.number != page_obj.paginator.num_pages %}
+  <a href="?page={{page_obj.number|add:'1'}}">Next</a>
+  <a href="?page={{page_obj.paginator.num_pages}}">Last</a>
+  {% endif %}
+  <small>Total Pages: {{page_obj.paginator.count}}</small>
+  
+  {% endif %}
+{% comment "" %}
+{% for post in post %}
+{{post.title}} <br>
+{{post.content}} <br>
+{{post.author}} <br>
+{% endfor %}
+{{user}}
+{{post_3}}
+{{user_posts}}
+{% endcomment %}
+
+
+
+
+
+
+{% endblock content %}

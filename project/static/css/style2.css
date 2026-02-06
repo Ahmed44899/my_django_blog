@@ -1,0 +1,38 @@
+div{
+    width: 100px;
+    height: 100px;
+    background: red;
+    animation: square 4s 3s linear infinite alternate-reverse backwards;
+    border-radius: 10px; /*alternate reverse ybd2 mn a5er animation w y5ls w b3den yrg3 tany ll awl*/
+}
+
+@keyframes square{
+    0%{
+        background: blue;
+        translate: 0 0;
+        rotate: 0;
+    }
+    25%{
+        background: green;
+        translate: 300px 0;
+        rotate: 90deg;
+    }50%{
+        background: black;
+        translate: 300px 300px;
+        rotate: 180deg;
+    }75%{
+        background: violet;
+        translate: 0px 300px;
+        rotate: 270deg;
+    }
+    100%{
+        background: yellow;
+        translate: 0 0;
+        rotate: 360deg;
+    }
+}
+
+div:hover{
+    animation-play-state: paused;
+    cursor: pointer;
+}

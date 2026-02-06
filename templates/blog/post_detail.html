@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% comment "" %}
+
+{% endcomment %}
+        <article class="media content-section">
+            <img src="{{ object.author.profile.image.url }}" class = "rounded-circle article-img">
+          <div class="media-body">
+            <div class="article-metadata">
+            <a class="mr-2" href="{% url "blog:user_posts" object.author.username %}">{{ object.author }}</a>
+              <small class="text-muted">{{ object.date|date:"F d, Y" }}</small>
+            </div>
+            <h2 class="article-title">{{ object.title }}</h2>
+            <p class="article-content">{{ object.content }}</p>
+          </div>
+          <div class="form-group">
+          <a class = "btn btn-secondary btn-sm mt-l mb-l" href="{% url "blog:post_update" object.id %}">Update Post</a>
+          <a class = "btn btn-danger btn-sm mt-l mb-l" href="{% url "blog:post_delete" object.id %}">Delete Post</a>
+        </div>
+        </article>
+
+
+{% endblock content %}

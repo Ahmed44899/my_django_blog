@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<span><a href= "{% url "dashboard" %}">Dashboard</a></span>
+<body>
+{% if name1 == 'ahmed' %}
+<p>
+    hello {{name1}}
+</p>
+{% elif name1 == 'abdelrahman' %}
+<p>
+    hello {{name1}}
+</p>
+{% else %}
+<p>
+    hello
+</p>
+{% endif %}
+
+{% for i in name1 %}
+<p>{{i}}</p>
+{% endfor %}
+<h1>name = {{name1|capfirst}}</h1>
+<h1>hello {{name2|slice:':2'}}</h1>
+<h1>hello {{name2|add:' Ali'}}</h1>
+<h1>space =  {{space|filesizeformat}}</h1>
+<h1>hello {{name2|slice:'2:5'}}</h1>
+<h1>hello {{name2|cut:'a'}}</h1>
+<h1>hello {{name2|length}}</h1>
+<h1>hello {{name3|default:'<h2>empty value</h2>'}}</h1>
+<img src= "{%static "images/image.jpg"%}" alt="">
+</body>
+{% endblock content %}
+

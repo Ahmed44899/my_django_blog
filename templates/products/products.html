@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+{% comment "" %}
+{{product.content}}
+{% endcomment %}
+<style>
+    img{
+        width: 100px;
+        height: 100px;
+    }
+</style>
+<h4>
+number of products: {{count}} <br>
+{% for product in products %}
+Product: {{product.name}} <br>
+Description: {{product.content}} <br>
+Category: {{product.category}} <br>
+Price: {{product.price}} <br>
+<img src= "{{product.image.url}}"  alt=""> <br>
+available: 
+    {% if product.active == True %}
+    Yes 
+    {% else %}
+    No
+    {% endif %} <br>
+{% endfor %}
+</h4>    
+
+{% endblock content %}
